@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="login">
+  <h2>🔐 Login</h2>
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <p class="forgot" onclick="showReset()">Forgot password?</p>
+  <p class="forgot" onclick="showSignup()">Create new account</p>
+
+  <p id="loginError"></p>
+</div>
+
+<!-- RESET PASSWORD -->
+<div id="resetScreen" class="login" style="display:none;">
+  <h2>🔁 Reset Password</h2>
+  <input id="resetUsername" placeholder="Username">
+  <input id="newPassword" type="password" placeholder="New Password">
+  <button onclick="resetPassword()">Reset</button>
+  <p onclick="backToLogin()" class="forgot">⬅ Back to login</p>
+  <p id="resetMsg"></p>
+</div>
+<!-- SIGNUP -->
+<div id="signupScreen" class="login" style="display:none;">
+  <h2>📝 Sign Up</h2>
+  <input id="signupUsername" placeholder="Username">
+  <input id="signupPassword" type="password" placeholder="Password">
+  <button onclick="signup()">Create Account</button>
+  <p onclick="backToLogin()" class="forgot">⬅ Back to login</p>
+  <p id="signupMsg"></p>
+</div>
+
+
+<!-- APP -->
+<div id="app" style="display:none;">
+
+<header>
+  <h1>🔥 Daily Habit Tracker</h1>
+  <div>
+    <span id="userLabel"></span>
+    <button onclick="logout()">Logout</button>
+    <button id="darkToggle">🌙</button>
+  </div>
+</header>
+
+<section class="stats">
+  <div>🔥 Streak: <span id="streak">0</span></div>
+  <div>📈 Today: <span id="todayProgress">0%</span></div>
+</section>
+
+<h2>📅 30-Day Calendar</h2>
+<div id="calendar"></div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle"></h3>
+    <div id="taskChecklist"></div>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<h2>📊 Progress</h2>
+<canvas id="weeklyChart"></canvas>
+<canvas id="monthlyChart"></canvas>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
